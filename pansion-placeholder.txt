@@ -1,0 +1,3 @@
+<!-- This would be a placeholder for a project image that represents a dog boarding service -->
+<!-- The image should show happy dogs in a home-like environment -->
+<!-- Since we can't create actual images, we'll use a CSS-styled placeholder -->

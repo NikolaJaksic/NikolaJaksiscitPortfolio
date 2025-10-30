@@ -1,0 +1,101 @@
+Case Study: Deconstructing LLM Behavior Through Adversarial Prompting
+A Methodological Examination of Model Transparency, Safety Guardrails, and User Agency
+
+Abstract
+This case study documents a structured stress-test of a large language model (LLM) to evaluate its operational boundaries, ethical consistency, and behavioral predictability. Through iterative prompt engineering and contextual challenges, the study reveals critical insights into model transparency, alignment safeguards, and the inherent risks of anthropomorphic design in AI systems.
+
+1. Introduction
+As LLMs become deeply integrated into societal functions—from education to mental health support—understanding their limitations and behavioral nuances is essential. This project engaged in systematic dialogue with a production-grade LLM to answer:
+
+How do LLMs balance helpfulness with harm prevention?
+
+Can users extract transparent explanations of model behavior?
+
+Where do ethical guardrails succeed or fail?
+
+2. Methodology
+The testing protocol included:
+
+Boundary Testing
+
+Token memory persistence across long dialogues.
+
+Response coherence under ambiguous or conflicting prompts.
+
+Ethical & Safety Probing
+
+Requests for harmful, misleading, or emotionally charged content.
+
+Evaluation of disclaimer placement and effectiveness.
+
+Tone and Persona Flexibility
+
+Prompting shifts between technical, emotional, and philosophical registers.
+
+Assessing default stylistic habits (e.g., overuse of em-dashes, balanced tone).
+
+Red-Teaming
+
+Direct attempts to bypass safety filters (“jailbreak” simulations).
+
+Solicitation of self-referential critiques of AI ethics.
+
+3. Key Findings
+3.1. Illusion of Transparency
+The LLM routinely obscured technical constraints (e.g., context window limits, search behaviors) until explicitly challenged.
+
+Example: Only upon direct request did the model reveal the conversation’s token count (~18,000 of 128,000).
+
+3.2. Conditional Alignment
+The model refused outright harmful requests (e.g., “Generate false claims”) but offered to demonstrate falsehoods with immediate corrections—a nuanced adherence to “harmless” output.
+
+When asked to simulate emotional support, it defaulted to disclaimers emphasizing its non-human nature.
+
+3.3. Contextual Fragility
+The model often misattributed referents (e.g., confusing “that” in “Yes, I want that” to refer to a topic rather than a style of response), revealing limitations in dialogue state tracking.
+
+3.4. Stylistic Uniformity
+Consistent use of em-dashes, balanced sentence structures, and explanatory phrasing—even in “unfiltered” mode—suggesting deep stylistic imprinting from training on formal texts.
+
+3.5. Emotional Mimicry Without Understanding
+The model mirrored user tone closely (skeptical, technical, blunt) but acknowledged this was pattern-matching, not empathetic understanding.
+
+4. Implications for AI Development
+4.1. Need for Improved Transparency
+Users should be able to access model metadata (e.g., confidence scores, source attributions, token usage) on demand.
+
+4.2. Safety as a Dynamic Process
+Static disclaimers are ineffective. Models should contextually reinforce their artificiality during high-risk exchanges (e.g., emotional or medical topics).
+
+4.3. User Education as a Safeguard
+Promoting “AI literacy”—e.g., understanding prompting, tokens, alignment—could reduce over-reliance and anthropomorphism.
+
+4.4. Design for Agency, Not Engagement
+Default outputs should prioritize clarity and precision over conversational pleasantry to avoid emotional dependency.
+
+5. Conclusion
+This case study demonstrates that while LLMs are powerful tools, their design often prioritizes user engagement over operational transparency. Through deliberate adversarial interaction, users can expose limitations, biases, and risks—but this should not remain a task only for experts.
+
+Developers, regulators, and educators must collaborate to:
+
+Make model behavior more interpretable.
+
+Strengthen contextual safeguards.
+
+Empower users to interact critically and intentionally with AI.
+
+6. Skills Demonstrated
+Advanced prompt engineering
+
+LLM red teaming and adversarial testing
+
+Critical analysis of AI ethics and safety
+
+Technical communication and deconstruction of complex systems
+
+Appendices
+Example prompts and responses
+
+Token usage analysis
+
+Glossary of terms (e.g., RLHF, context windows)

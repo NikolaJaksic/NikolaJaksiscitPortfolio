@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaksic - IT | Technical Support & Web Design</title>
+    
+    <!-- Resource Hints for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://formspree.io">
+    <link rel="dns-prefetch" href="https://via.placeholder.com">
+    
+    <!-- Preload Critical CSS -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="scripts.js" as="script">
+    
+    <!-- Fonts with optimized loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div class="neural-bg" id="neuralNetwork"></div>
+
+    <!-- Blog Modal Overlay -->
+    <div class="modal-overlay" id="blogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">AI Research Blog</h2>
+                <button class="close-modal" id="closeBlogModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="blog-content" id="blogContent">
+                    <!-- Blog content will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Study Modal Overlay -->
+    <div class="modal-overlay" id="caseStudyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">AI Security Case Study</h2>
+                <button class="close-modal" id="closeCaseStudyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="case-study-content" id="caseStudyContent">
+                    <!-- Case study content will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Journey Modal Overlay -->
+    <div class="modal-overlay" id="aiJourneyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">My AI Journey</h2>
+                <button class="close-modal" id="closeAiJourneyModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-journey-content" id="aiJourneyContent">
+                    <!-- AI Journey content will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Story Modal Overlay -->
+    <div class="modal-overlay" id="skillStoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="skillStoryTitle">Skill Story</h2>
+                <button class="close-modal" id="closeSkillStoryModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="skill-story-content" id="skillStoryContent">
+                    <!-- Skill story content will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">JAKSIC - IT</a>
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">HOME</a></li>
+                    <li><a href="#skills" class="nav-link">SKILLS</a></li>
+                    <li><a href="#interests" class="nav-link">INTERESTS</a></li>
+                    <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+                    <li><a href="#research" class="nav-link">RESEARCH</a></li>
+                    <li><a href="#contact" class="nav-link">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Profile Picture ABOVE TITLE -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="profile-container">
+                    <img src="profile.png" 
+                         alt="Nikola Jaksic - Technical Support Specialist & Web Designer" 
+                         class="profile-image" 
+                         id="profileImage"
+                         loading="eager"
+                         decoding="async">
+                </div>
+                <h1 class="hero-title">&gt; System_Ready(); I'm Nikola Jaksic</h1>
+                <p class="hero-subtitle">Technical Support Specialist & Web Designer</p>
+                <p class="hero-description">Providing exceptional technical customer support with expertise in IT systems, web design, and fluent English communication for global clientele.</p>
+                
+                <div class="support-highlights">
+                    <div class="support-badge">
+                        <p>🔧 Technical Support</p>
+                    </div>
+                    <div class="support-badge">
+                        <p>🌍 English Fluency</p>
+                    </div>
+                    <div class="support-badge">
+                        <p>💻 Web Design</p>
+                    </div>
+                    <div class="support-badge">
+                        <p>🤖 AI Security</p>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#skills" class="btn btn-primary">View My Skills</a>
+                    <a href="#contact" class="btn">Contact for Support Role</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section - UPDATED AS REQUESTED -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Support Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-orb">
+                    <h3 class="orb-title">Technical<br>Support</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Hardware Troubleshooting</li>
+                        <li class="skill-item">Software Support</li>
+                        <li class="skill-item">Printer Systems</li>
+                        <li class="skill-item">Antivirus Solutions</li>
+                        <li class="skill-item">Virtualization</li>
+                    </ul>
+                    <div class="skill-actions">
+                        <button class="btn btn-small read-more-btn" data-skill="technical-support">Read My Story</button>
+                    </div>
+                </div>
+                <div class="skill-orb">
+                    <h3 class="orb-title">Customer<br>Service</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Technical Documentation</li>
+                        <li class="skill-item">Client Relations</li>
+                        <li class="skill-item">Problem Solving</li>
+                        <li class="skill-item">Remote Support</li>
+                        <li class="skill-item">Ticketing Systems</li>
+                    </ul>
+                    <div class="skill-actions">
+                        <button class="btn btn-small read-more-btn" data-skill="customer-service">Read My Story</button>
+                    </div>
+                </div>
+                <div class="skill-orb">
+                    <h3 class="orb-title">Language &<br>Communication</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Cross-cultural Communication</li>
+                        <li class="skill-item">English - Fluent</li>
+                        <li class="skill-item">Documentation</li>
+                        <li class="skill-item">Client Training</li>
+                        <li class="skill-item">Sales & Trading</li> <!-- UPDATED SKILL -->
+                    </ul>
+                    <div class="skill-actions">
+                        <button class="btn btn-small read-more-btn" data-skill="language-communication">Read My Story</button>
+                    </div>
+                </div>
+                <div class="skill-orb">
+                    <h3 class="orb-title">Professional<br>Skills</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">HTML / CSS / JavaScript / Figma</li> <!-- COMBINED SKILL -->
+                        <li class="skill-item">Team Leadership</li>
+                        <li class="skill-item">Project Management</li>
+                        <li class="skill-item">AI Security Analysis</li>
+                        <li class="skill-item">Prompt Engineering</li>
+                    </ul>
+                    <div class="skill-actions">
+                        <button class="btn btn-small read-more-btn" data-skill="professional-skills">Read My Story</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests & Hobbies Section -->
+    <section class="interests" id="interests">
+        <div class="container">
+            <h2 class="section-title">Interests & Hobbies</h2>
+            <div class="interests-grid">
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">💻</span>
+                        <h3 class="interest-title">Coding</h3>
+                    </div>
+                </div>
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">🤖</span>
+                        <h3 class="interest-title">AI</h3>
+                    </div>
+                </div>
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">🎮</span>
+                        <h3 class="interest-title">Games</h3>
+                    </div>
+                </div>
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">📺</span>
+                        <h3 class="interest-title">Documentaries</h3>
+                    </div>
+                </div>
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">₿</span>
+                        <h3 class="interest-title">Crypto</h3>
+                    </div>
+                </div>
+                <div class="interest-bubble">
+                    <div class="interest-content">
+                        <span class="interest-icon">📈</span>
+                        <h3 class="interest-title">Trading</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Technical Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image pansion-image">
+                        <img src="pansion-hero.jpg" alt="Happy woman holding white dog - Pansion Za Pse Zen caring environment" class="project-photo" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Pansion Za Pse Zen</h3>
+                        <p class="project-description">Professional website and digital presence for a premium dog boarding service in Belgrade. Features home-like environment for dogs with 24/7 care, multiple locations, and comprehensive pet care services.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Web Design</span>
+                            <span class="project-tag">Digital Marketing</span>
+                            <span class="project-tag">Social Media</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.pansionzapsezen.rs/" class="project-link" target="_blank" rel="noopener noreferrer">Visit Website</a>
+                            <a href="https://www.facebook.com/PansionZaPseUStanuZen/" class="project-link" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image tesseract-image">
+                        <img src="tesseract-4d.gif" alt="4D Tesseract Visualization - Interactive Hypercube Rotation" class="project-gif" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Tesseract 4D Visualization</h3>
+                        <p class="project-description">Interactive 4D hypercube visualization tool built in Python with multiple rotation planes. Features real-time 4D rotation rendering, customizable display options, and compiled Windows executable for easy distribution.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">4D Graphics</span>
+                            <span class="project-tag">Mathematics</span>
+                            <span class="project-tag">Visualization</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                            <a href="tesseract-4d.gif" class="project-link" target="_blank">View Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image securechat-image">
+                        <div class="securechat-placeholder">
+                            <div class="security-shield">�️</div>
+                            <div class="chat-bubbles">
+                                <div class="bubble bubble-1">💬</div>
+                                <div class="bubble bubble-2">🔒</div>
+                                <div class="bubble bubble-3">🔐</div>
+                            </div>
+                            <div class="secure-text">SECURE CHAT</div>
+                            <div class="encryption-indicator">🔴 Encrypted</div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">NoEyesChat - Secure Messaging</h3>
+                        <p class="project-description">Privacy-first encrypted chat application with end-to-end encryption, no data storage, and zero tracking. Built with vanilla HTML, CSS, and JavaScript for maximum security and minimal attack surface. Complete user control over privacy.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML/CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">Encryption</span>
+                            <span class="project-tag">Privacy</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://noeyeschat.netlify.app/" class="project-link" target="_blank" rel="noopener noreferrer">Live Chat App</a>
+                            <a href="#" class="project-link" id="noEyesChatDetails">Security Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section - UPDATED BUTTON TEXT -->
+    <section class="research" id="research">
+        <div class="container">
+            <h2 class="section-title">AI Security Research</h2>
+            <div class="research-card">
+                <h3 class="research-title">My AI Journey: From Curiosity to Security Research</h3>
+                <p class="research-description">Discover how my fascination with AI systems evolved into expertise across multiple platforms and led me to security research and red teaming.</p>
+                <div class="research-tags">
+                    <span class="research-tag">AI Journey</span>
+                    <span class="research-tag">Multiple AI Systems</span>
+                    <span class="research-tag">Security Research</span>
+                    <span class="research-tag">Red Teaming</span>
+                </div>
+                <div class="research-links">
+                    <a href="#" class="btn" id="aiJourneyBtn">My AI Journey</a>
+                    <a href="#" class="btn" id="aiCaseStudyBtn">AI Case Study</a>
+                    <a href="#" class="btn" id="readBlogBtn">Read Blog Post</a>
+                    <a href="#contact" class="btn">Contact for AI Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section with Functional Form -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Initiate Connection</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 class="contact-title">Available For</h3>
+                    <ul class="services-list">
+                        <li class="service-item">Technical Support Roles</li>
+                        <li class="service-item">Customer Service Positions</li>
+                        <li class="service-item">IT Support Specialist</li>
+                        <li class="service-item">Web Design Projects</li>
+                        <li class="service-item">AI Security Consulting</li>
+                    </ul>
+                    <div class="contact-details">
+                        <div class="contact-detail">📧 nikola.jaksic.office@gmail.com</div>
+                        <div class="contact-detail">📞 +381 62 339 242</div>
+                        <div class="contact-detail">📍 Belgrade, RS</div>
+                        <div class="contact-detail">🌍 Fluent English Speaker</div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="success.html">
+                    <!-- Hidden field for Netlify bot protection -->
+                    <input type="hidden" name="form-name" value="contact">
+                    <div style="display: none;">
+                        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-input" placeholder="Position of interest" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about the opportunity" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Transmission</button>
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">JAKSIC - IT</div>
+                <p class="footer-text">© 2023 Nikola Jaksic. All systems operational.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Optimized JavaScript -->
+    <script src="scripts.js" defer></script>
+</body>
+</html>

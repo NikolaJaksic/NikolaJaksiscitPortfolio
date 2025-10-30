@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikola Jaksic – CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Roboto', sans-serif; margin: 0; background: #f5f6fa; color: #1e272e; }
+.container { display: flex; max-width: 1000px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.15); overflow: hidden; min-height: 1200px; }
+.left-column { width: 30%; background: #1e272e; color: #f5f6fa; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.left-column img.profile-pic { width: 130px; height: 130px; border-radius: 50%; margin-bottom: 20px; object-fit: cover; border: 3px solid #00a8ff; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.left-column h1 { font-family: 'Montserrat', sans-serif; font-size: 32px; margin-bottom: 15px; }
+.section-title { border-bottom: 4px solid #00a8ff; width: 100%; padding-bottom: 3px; margin-bottom: 10px; text-align: left; font-size: 18px; }
+.left-column ul { list-style: none; padding-left: 0; text-align: left; margin-bottom: 20px; }
+.left-column ul.languages { text-align: left !important; align-self: flex-start; width: 100%; padding-left: 0; list-style: none; margin-bottom: 20px; }
+.left-column li { margin-bottom: 12px; display: flex; align-items: center; }
+.left-column li::before { content: "•"; color: #00a8ff; display: inline-block; width: 18px; font-weight: bold; }
+.skill-category { text-align: left; width: 100%; margin-bottom: 20px; }
+.skill-category h3 { font-size: 16px; color: #00a8ff; margin-bottom: 8px; }
+.skill-tags { display: flex; flex-direction: column; gap: 10px; justify-content: flex-start; margin-bottom: 10px; }
+.skill-bubble { position: relative; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #fff; white-space: nowrap; display: inline-block; z-index: 1; min-width: 100px; text-align: left; }
+.skill-bubble.tech { background-color: #00a8ff; }
+.skill-bubble.soft { background-color: #1dd1a1; }
+.skill-proficiency { float: right; font-weight: bold; margin-left: 10px; color: #fff; font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 1px; }
+.hr { border: 0; border-top: 1px solid rgba(255,255,255,0.3); margin: 20px 0; }
+.right-column { width: 70%; padding: 30px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.right-column h2.section-title { color: #00a8ff; margin-top: 25px; margin-bottom: 10px; font-size: 20px; }
+.job-card { background: #f7f9fc; padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+.job-title { font-weight: bold; color: #00a8ff; font-size: 16px; margin-bottom: 3px; }
+.job-company { font-style: italic; margin-bottom: 8px; font-size: 14px; }
+.job-details li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; }
+.nda { color: #ff4757; font-weight: bold; }
+a.portfolio-link { color: #ff4757; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+a.portfolio-link:hover { color: #00a8ff; }
+.portfolio-heading { font-size: 20px; font-weight: 600; color: #1e272e; margin-bottom: 5px; }
+.summary-bullets { margin-left: 20px; padding-left: 0; }
+.summary-bullets li { margin-bottom: 8px; }
+.story { background: #f0f8ff; padding: 15px 20px; border-left: 4px solid #00a8ff; margin-bottom: 25px; font-style: italic; line-height: 1.6; }
+.button-cta { display: inline-block; padding: 10px 20px; background-color: #00a8ff; color: #fff; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 5px; transition: background 0.3s; }
+.button-cta:hover { background-color: #1dd1a1; }
+@media (max-width: 900px) { .container { flex-direction: column; } .left-column, .right-column { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT COLUMN -->
+  <div class="left-column">
+    <img src="profile.png" alt="Nikola Jaksic" class="profile-pic">
+    <h1>Nikola Jaksic</h1>
+
+    <h2 class="section-title">Contact</h2>
+    <ul>
+      <li>Phone: +381 62 339 242</li>
+      <li>Email: <a class="portfolio-link" href="mailto:nikola.jaksic.office@gmail.com">nikola.jaksic.office@gmail.com</a></li>
+      <li>Portfolio: <a class="portfolio-link" href="https://nikolajaksicit.netlify.app/" target="_blank">Explore my projects →</a></li>
+    </ul>
+    <hr class="hr">
+
+    <h2 class="section-title">Skills</h2>
+    <div class="skill-category">
+      <h3>Technical Skills</h3>
+      <div class="skill-tags">
+        <span class="skill-bubble tech">IT Systems <span class="skill-proficiency">★★★★★</span></span>
+        <span class="skill-bubble tech">Programming & Web Design <span class="skill-proficiency">★★★★</span></span>
+        <span class="skill-bubble tech">AI & Automation <span class="skill-proficiency">★★★★</span></span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Remote & Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="skill-bubble soft">Remote Collaboration <span class="skill-proficiency">★★★★★</span></span>
+        <span class="skill-bubble soft">Team Leadership <span class="skill-proficiency">★★★★</span></span>
+        <span class="skill-bubble soft">Problem Solving <span class="skill-proficiency">★★★★★</span></span>
+        <span class="skill-bubble soft">Communication <span class="skill-proficiency">★★★★★</span></span>
+        <span class="skill-bubble soft">Adaptability <span class="skill-proficiency">★★★★★</span></span>
+      </div>
+      <p style="font-size:12px; margin-top:5px; text-align:left;">
+        For a full list of skills and expertise, visit my portfolio.
+      </p>
+      <a class="button-cta" href="https://nikolajaksicit.netlify.app/" target="_blank">Visit My Website →</a>
+    </div>
+    <hr class="hr">
+
+    <h2 class="section-title">Education</h2>
+    <ul>
+      <li>Machine Printing – School of Applied Arts</li>
+      <li>Certifications: IT, AI, Security, Web Design</li>
+    </ul>
+    <hr class="hr">
+
+    <h2 class="section-title">Languages</h2>
+    <ul class="languages">
+      <li>English – Fluent / Native</li>
+      <li>Serbian – Fluent / Native</li>
+    </ul>
+    <hr class="hr">
+
+    <h2 class="section-title">Traits</h2>
+    <ul>
+      <li>Self-taught, versatile, results-focused</li>
+      <li>Fast learner, independent problem solver</li>
+      <li>Remote-ready, adaptable, dedicated</li>
+      <li>Remote Tools: Slack, Trello, GitHub, Zoom, AI automation</li>
+    </ul>
+    <hr class="hr">
+
+    <h2 class="section-title">Additional Info</h2>
+    <p>Limited mobility in left leg (40% disability). Fully remote-capable and experienced in leveraging technology for productivity and collaboration.</p>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-column">
+
+    <h2 class="section-title">Professional Summary</h2>
+    <ul class="summary-bullets">
+      <li>Over a decade delivering high-impact IT & Customer Support solutions.</li>
+      <li>Skilled in workflow optimization, system development, and team leadership.</li>
+      <li>I thrive in remote environments, solving problems efficiently, adapting quickly, and delivering results on time.</li>
+      <li>Experience spans IT systems, web development, AI research, and global client support.</li>
+    </ul>
+
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="job-card">
+      <p class="job-title">Customer Support Specialist – HP (UK/Ireland)</p>
+      <p class="job-company">Pilot project – <span class="nda">Under NDA</span></p>
+      <ul class="job-details">
+        <li>Providing and developing customer support systems for HP’s pilot project in UK & Ireland.</li>
+        <li>Optimizing workflow and supporting new agents for foundation of upcoming customer support initiatives.</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <p class="job-title">Software Support Specialist – Valoris / Bitdefender</p>
+      <p class="job-company">Remote – 2 years</p>
+      <ul class="job-details">
+        <li>Provided global customer support for Bitdefender software; solved technical issues efficiently.</li>
+        <li>Collected feedback and processed refunds; increased customer satisfaction by over 20% (simulated metric).</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <p class="job-title">Broker – Sales Representative, Fortrade UK</p>
+      <p class="job-company">Remote – 1+ year</p>
+      <ul class="job-details">
+        <li>Managed high-profile clients in Forex, CFDs, stocks, and crypto markets.</li>
+        <li>Provided education and support to clients; helped increase client portfolio performance by 15% (simulated metric).</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <p class="job-title">Sales Manager – Quantox Technology</p>
+      <p class="job-company">Full time – 1 year</p>
+      <ul class="job-details">
+        <li>Led sales team, conducted marketing, hired and trained agents for IT services.</li>
+        <li>Implemented strategies improving sales by 25% (simulated metric).</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <p class="job-title">IT Manager / Call Center Leader – Frigo Cooler D.O.O.</p>
+      <p class="job-company">Full time – 3+ years</p>
+      <ul class="job-details">
+        <li>Managed 25-operator call center; trained, employed, and supported new agents.</li>
+        <li>Optimized workflow and collected market data; improved efficiency by 30% (simulated metric).</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Portfolio & Projects</h2>
+    <p class="portfolio-heading">
+      Explore my full range of projects, web development, and AI work!
+    </p>
+    <p style="text-align:center; margin-top:0; font-size:14px;">
+      For my full set of skills and experience, visit my personal website by clicking the link below:
+    </p>
+    <p style="text-align: center; margin-top:5px;">
+      <a class="portfolio-link" href="https://nikolajaksicit.netlify.app/" target="_blank">Click here to see live portfolio →</a>
+    </p>
+
+    <h2 class="section-title">Why I’m the Perfect Candidate</h2>
+    <p class="story">
+      I combine over a decade of hands-on experience in IT systems, web development, AI research, and global customer support. I thrive in remote environments, adapting quickly to challenges and delivering results efficiently. Throughout my career, I have led teams, optimized workflows, and developed systems that improved performance and productivity. My versatility, problem-solving skills, and dedication to continuous learning make me a strong asset for any organization seeking a results-driven, remote-ready professional.
+    </p>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent - Jaksic IT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="neural-bg" id="neuralNetwork"></div>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">🚀 Transmission Sent Successfully!</h1>
+                <p class="hero-subtitle">Thank you for your message</p>
+                <p class="hero-description">
+                    I've received your message and will get back to you as soon as possible. 
+                    Usually within 24 hours during business days.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/" class="btn btn-primary">← Back to Main Page</a>
+                    <a href="mailto:nikola.jaksic.office@gmail.com" class="btn">📧 Direct Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // Simple neural network background for success page
+        function createSimpleNeuralNetwork() {
+            const neuralBg = document.getElementById('neuralNetwork');
+            
+            for (let i = 0; i < 15; i++) {
+                const node = document.createElement('div');
+                node.className = 'node';
+                node.style.left = `${Math.random() * 100}%`;
+                node.style.top = `${Math.random() * 100}%`;
+                node.style.animationDelay = `${Math.random() * 3}s`;
+                neuralBg.appendChild(node);
+            }
+        }
+        
+        // Auto redirect after 10 seconds
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 10000);
+        
+        window.addEventListener('load', createSimpleNeuralNetwork);
+    </script>
+</body>
+</html>

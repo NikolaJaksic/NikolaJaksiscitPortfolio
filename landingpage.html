@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro CRT Terminal</title>
+    <style>
+        /* Base styles - Mobile First */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 14px;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #000800;
+            color: #33ff33;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+        }
+        
+        /* CRT Screen Container */
+        .crt-screen {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000c00;
+        }
+        
+        /* RESTORED: MUCH THICKER static scanlines */
+        .static-scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 4, 0, 0.9) 0px,
+                rgba(0, 4, 0, 0.9) 8px,
+                transparent 9px,
+                transparent 16px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* RESTORED: Top-to-bottom scanline animation */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 15, 0, 0.4) 50%,
+                transparent 50%
+            );
+            background-size: 100% 6px;
+            pointer-events: none;
+            z-index: 2;
+            animation: scanline 12s linear infinite;
+        }
+        
+        /* RESTORED: SINGLE MUCH THICKER and SLOWER moving scanline */
+        .moving-scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(5, 20, 5, 0.95);
+            box-shadow: 
+                0 0 20px 6px rgba(5, 20, 5, 0.8),
+                0 0 8px 3px rgba(15, 50, 15, 0.6),
+                inset 0 0 6px rgba(10, 40, 10, 0.7);
+            pointer-events: none;
+            z-index: 3;
+            animation: scanline-move 8s linear infinite;
+            border-bottom: 2px solid rgba(0, 30, 0, 0.9);
+        }
+        
+        /* Screen glow effect */
+        .crt-screen::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(0, 255, 0, 0.08) 0%,
+                rgba(0, 255, 0, 0.04) 40%,
+                rgba(0, 255, 0, 0) 70%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Screen curvature effect - Simplified for mobile */
+        .screen-curvature {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border-radius: 4px;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 255, 0, 0.12),
+                inset 0 0 10px rgba(0, 255, 0, 0.25);
+            pointer-events: none;
+            z-index: 1;
+            border: 1px solid rgba(51, 255, 51, 0.15);
+        }
+        
+        /* Content container - Transparent and no outline */
+        .content {
+            max-width: 95%;
+            width: 100%;
+            position: relative;
+            z-index: 4;
+            padding: 20px 15px;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            margin: 10px 0;
+        }
+        
+        /* Header styles - Mobile optimized */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(51, 255, 51, 0.4);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(51, 255, 51, 0.7);
+            animation: flicker 8s infinite alternate;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            color: #66ff66;
+            animation: pulse 4s infinite;
+            line-height: 1.3;
+        }
+        
+        /* Main content */
+        .main-content {
+            margin-bottom: 25px;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        /* Terminal input effect - FIXED: Remove width animation to prevent layout shift */
+        .terminal-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            min-height: 1.2em;
+        }
+        
+        .terminal-line.hidden {
+            display: none;
+        }
+        
+        .prompt {
+            margin-right: 8px;
+            color: #66ff66;
+            flex-shrink: 0;
+        }
+        
+        .command {
+            color: #33ff33;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #33ff33;
+            min-width: 0;
+            /* FIXED: Set initial width to auto to prevent layout shift */
+            width: auto;
+        }
+        
+        .command.typing {
+            /* FIXED: Use max-width instead of width for animation */
+            max-width: 0;
+            animation: typing-fixed 2s steps(40, end) forwards, blink-caret 0.75s step-end infinite;
+        }
+        
+        .command.completed {
+            border-right: none;
+            animation: none;
+            max-width: none;
+        }
+        
+        .system-output {
+            color: #66ff66;
+            margin-bottom: 8px;
+            display: none;
+        }
+        
+        .system-output.visible {
+            display: block;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+        
+        .system-output.success {
+            color: #33ff33;
+        }
+        
+        .system-output.loading {
+            color: #66ff66; /* Changed to match VECTOR GRAPHICS color */
+        }
+        
+        .system-output.theme {
+            color: #66ff66;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: none;
+        }
+        
+        .system-output.error {
+            color: #ff3333;
+        }
+        
+        /* NEW: Expertise line styles - FIXED: Use same approach as command */
+        .expertise-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            min-height: 1.2em;
+            display: none;
+        }
+        
+        .expertise-line.visible {
+            display: flex;
+        }
+        
+        .expertise-text {
+            color: #33ff33;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #33ff33;
+            min-width: 0;
+            /* FIXED: Set initial width to auto to prevent layout shift */
+            width: auto;
+        }
+        
+        .expertise-text.typing {
+            /* FIXED: Use max-width instead of width for animation */
+            max-width: 0;
+            animation: typing-fixed 1.5s steps(40, end) forwards, blink-caret 0.75s step-end infinite;
+        }
+        
+        .expertise-text.completed {
+            border-right: none;
+            animation: none;
+            max-width: none;
+        }
+        
+        /* NEW: Interface title in theme section - UPDATED to use same font */
+        .interface-title {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #33ff33;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(51, 255, 51, 0.7);
+            margin-bottom: 20px;
+            font-weight: normal;
+            animation: terminal-blink 1.2s infinite;
+            display: none;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .interface-title.visible {
+            display: block;
+        }
+        
+        /* Theme buttons */
+        .theme-button {
+            padding: 15px;
+            border: 2px solid;
+            background-color: rgba(0, 20, 0, 0.6);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: slideDown 0.8s ease-out forwards;
+        }
+        
+        .theme-button:hover {
+            /* REMOVED: transform: translateY(-2px); */
+            box-shadow: 0 0 20px;
+            background-color: rgba(0, 30, 0, 0.8);
+        }
+        
+        .theme-button.selected {
+            /* REMOVED: transform: translateY(-2px); */
+            box-shadow: 0 0 25px;
+            background-color: rgba(0, 40, 0, 0.9);
+        }
+        
+        .theme-button.neon-red {
+            border-color: #ff3333;
+            color: #ff3333;
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+        }
+        
+        .theme-button.neon-red:hover,
+        .theme-button.neon-red.selected {
+            box-shadow: 0 0 25px rgba(255, 51, 51, 0.8);
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.9);
+        }
+        
+        .theme-button.neon-green {
+            border-color: #33ff33;
+            color: #33ff33;
+            box-shadow: 0 0 10px rgba(51, 255, 51, 0.3);
+        }
+        
+        .theme-button.neon-green:hover,
+        .theme-button.neon-green.selected {
+            box-shadow: 0 0 25px rgba(51, 255, 51, 0.8);
+            text-shadow: 0 0 10px rgba(51, 255, 51, 0.9);
+        }
+        
+        .theme-button.neon-blue {
+            border-color: #3366ff;
+            color: #3366ff;
+            box-shadow: 0 0 10px rgba(51, 102, 255, 0.3);
+        }
+        
+        .theme-button.neon-blue:hover,
+        .theme-button.neon-blue.selected {
+            box-shadow: 0 0 25px rgba(51, 102, 255, 0.8);
+            text-shadow: 0 0 10px rgba(51, 102, 255, 0.9);
+        }
+        
+        .theme-button h3 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .theme-button p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            color: inherit;
+        }
+        
+        /* Interface elements that load from top to bottom */
+        .interface-element {
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: slideDown 0.8s ease-out forwards;
+        }
+        
+        .interface-element.hidden {
+            display: none;
+        }
+        
+        /* Features section - Mobile optimized */
+        .features {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 25px 0; /* Removed extra top margin since title is above */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .features.visible {
+            display: grid;
+        }
+        
+        /* CTA Button - Mobile optimized */
+        .cta-button {
+            display: none;
+            padding: 14px 20px;
+            background-color: rgba(0, 40, 0, 0.9);
+            color: #33ff33;
+            text-decoration: none;
+            border: 1px solid #33ff33;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            text-align: center;
+            min-height: 48px;
+            width: 100%;
+            max-width: 280px;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        .cta-button.visible {
+            display: inline-block;
+            animation: slideDown 0.8s ease-out forwards;
+        }
+        
+        .cta-button:hover, .cta-button:active {
+            background-color: rgba(51, 255, 51, 0.15);
+            box-shadow: 0 0 12px rgba(51, 255, 51, 0.4);
+            text-shadow: 0 0 8px rgba(51, 255, 51, 0.7);
+        }
+        
+        .cta-button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(51, 255, 51, 0.3),
+                transparent
+            );
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::after, .cta-button:active::after {
+            left: 100%;
+        }
+        
+        .button-container {
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(51, 255, 51, 0.4);
+            font-size: 0.8rem;
+            color: #66ff66;
+            line-height: 1.4;
+            display: none;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        footer.visible {
+            display: block;
+            animation: slideDown 0.8s ease-out forwards;
+        }
+        
+        /* Animations - RESTORED scanline animations */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        /* FIXED: New typing animation that doesn't cause layout shift */
+        @keyframes typing-fixed {
+            from {
+                max-width: 0;
+            }
+            to {
+                max-width: 100%;
+            }
+        }
+        
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #33ff33;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* NEW: Terminal-style blinking animation for interface title */
+        @keyframes terminal-blink {
+            0%, 50% {
+                opacity: 1;
+                text-shadow: 0 0 8px rgba(51, 255, 51, 0.7);
+            }
+            51%, 100% {
+                opacity: 0.4;
+                text-shadow: 0 0 4px rgba(51, 255, 51, 0.4);
+            }
+        }
+        
+        /* RESTORED: Top-to-bottom scanline animation */
+        @keyframes scanline {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 100%;
+            }
+        }
+        
+        /* RESTORED: SLOWER moving scanline animation */
+        @keyframes scanline-move {
+            0% {
+                top: 0%;
+                opacity: 0.95;
+            }
+            80% {
+                opacity: 0.95;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+        
+        /* Screen flicker animation */
+        @keyframes screen-flicker {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.98;
+            }
+        }
+        
+        .crt-screen {
+            animation: screen-flicker 0.15s infinite;
+        }
+        
+        /* Additional CRT effects */
+        .crt-reflection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                transparent 0%,
+                rgba(0, 255, 0, 0.02) 45%,
+                rgba(0, 255, 0, 0.04) 50%,
+                rgba(0, 255, 0, 0.02) 55%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Tablet styles (768px and up) */
+        @media (min-width: 768px) {
+            html {
+                font-size: 16px;
+            }
+            
+            .crt-screen {
+                padding: 20px;
+            }
+            
+            .content {
+                max-width: 90%;
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .interface-title {
+                font-size: 1.6rem;
+                letter-spacing: 3px;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .theme-button h3 {
+                font-size: 1.2rem;
+            }
+            
+            .theme-button p {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                width: auto;
+                padding: 12px 25px;
+                min-height: auto;
+            }
+            
+            footer {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Desktop styles (1024px and up) */
+        @media (min-width: 1024px) {
+            .content {
+                max-width: 800px;
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .interface-title {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .screen-curvature {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                border-radius: 8px;
+                box-shadow: 
+                    inset 0 0 60px rgba(0, 255, 0, 0.12),
+                    inset 0 0 20px rgba(0, 255, 0, 0.25);
+            }
+        }
+        
+        /* Large desktop styles (1200px and up) */
+        @media (min-width: 1200px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .interface-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Small mobile devices (480px and below) */
+        @media (max-width: 480px) {
+            html {
+                font-size: 13px;
+            }
+            
+            .crt-screen {
+                padding: 10px;
+            }
+            
+            .content {
+                padding: 15px 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+            
+            .interface-title {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .terminal-line {
+                font-size: 0.85rem;
+            }
+            
+            /* Keep scanline animations on small screens */
+            .scanlines, .moving-scanline {
+                animation-duration: 10s; /* Slightly slower on small screens */
+            }
+        }
+        
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .moving-scanline,
+            .scanlines,
+            .crt-screen,
+            h1,
+            .tagline,
+            .command,
+            .theme-button,
+            .cta-button,
+            footer,
+            .interface-element,
+            .interface-title {
+                animation: none;
+            }
+            
+            .command.typing {
+                max-width: none;
+                border-right: none;
+            }
+            
+            .theme-button, .cta-button.visible, footer.visible, .interface-element {
+                opacity: 1;
+                transform: none;
+            }
+            
+            .interface-title {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-screen">
+        <div class="static-scanlines"></div>
+        <div class="scanlines"></div> <!-- RESTORED scanline animation layer -->
+        <div class="moving-scanline"></div>
+        <div class="screen-curvature"></div>
+        <div class="crt-reflection"></div>
+        
+        <div class="content">
+            <header>
+                <!-- SYSTEM ONLINE and RETRO-TECH SOLUTIONS removed -->
+            </header>
+            
+            <div class="main-content">
+                <div class="terminal-line" id="line1">
+                    <span class="prompt">></span>
+                    <span class="command" id="cmd1">INITIALIZING SYSTEM...</span>
+                </div>
+                
+                <div class="system-output success" id="output1">System successfully booted</div>
+                
+                <div class="terminal-line hidden" id="line2">
+                    <span class="prompt">></span>
+                    <span class="command" id="cmd2">Loading profile...</span>
+                </div>
+                
+                <div class="system-output loading" id="output2">nikola.jaksic.log</div>
+                
+                <div class="system-output success" id="output3">Profile loaded successful</div>
+                
+                <!-- NEW: Animated expertise lines with prompts -->
+                <div class="expertise-line hidden" id="expertise1">
+                    <span class="prompt">></span>
+                    <span class="expertise-text">IT Security & AI Specialist module loaded</span>
+                </div>
+                
+                <div class="expertise-line hidden" id="expertise2">
+                    <span class="prompt">></span>
+                    <span class="expertise-text">Technical Support & Customer Service module loaded</span>
+                </div>
+                
+                <div class="expertise-line hidden" id="expertise3">
+                    <span class="prompt">></span>
+                    <span class="expertise-text">Team Leadership & Management module loaded</span>
+                </div>
+                
+                <div class="expertise-line hidden" id="expertise4">
+                    <span class="prompt">></span>
+                    <span class="expertise-text">Web Design & Digital Marketing module loaded</span>
+                </div>
+                
+                <!-- NEW: Interface title above theme buttons -->
+                <div class="interface-title hidden" id="interface-title">
+                    CHOOSE YOUR INTERFACE
+                </div>
+                
+                <div class="features hidden" id="features">
+                    <!-- ORDER CHANGED: Red, Green, Blue -->
+                    <div class="theme-button neon-red interface-element" id="theme3" data-theme="neon-red">
+                        <h3>Neon Red</h3>
+                        <p>Immersive audio experience with authentic 80s sound profiles.</p>
+                    </div>
+                    <div class="theme-button neon-green interface-element" id="theme1" data-theme="neon-green">
+                        <h3>Neon Green</h3>
+                        <p>Experience crisp, sharp visuals with our proprietary rendering engine.</p>
+                    </div>
+                    <div class="theme-button neon-blue interface-element" id="theme2" data-theme="neon-blue">
+                        <h3>Neon Blue</h3>
+                        <p>Intuitive controls designed for maximum user efficiency.</p>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <a href="#" class="cta-button hidden" id="terminal-button">ACCESS TERMINAL</a>
+                </div>
+            </div>
+            
+            <footer class="hidden" id="footer">
+                <p>SYSTEM STATUS: <span style="color: #66ff66;">OPERATIONAL</span> | LAST UPDATE: 06-01-1986</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Add additional interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const screen = document.querySelector('.crt-screen');
+            
+            // Random screen flicker
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    screen.style.animation = 'screen-flicker 0.1s 2';
+                    setTimeout(() => {
+                        screen.style.animation = 'screen-flicker 0.15s infinite';
+                    }, 300);
+                }
+            }, 5000);
+            
+            // Text glow effect on hover (desktop) and touch (mobile)
+            const headings = document.querySelectorAll('h1, h2, h3');
+            headings.forEach(heading => {
+                // For desktop hover
+                heading.addEventListener('mouseover', function() {
+                    this.style.textShadow = '0 0 15px rgba(51, 255, 51, 0.9)';
+                });
+                
+                heading.addEventListener('mouseout', function() {
+                    this.style.textShadow = '0 0 10px rgba(51, 255, 51, 0.7)';
+                });
+                
+                // For mobile touch
+                heading.addEventListener('touchstart', function() {
+                    this.style.textShadow = '0 0 15px rgba(51, 255, 51, 0.9)';
+                });
+                
+                heading.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.textShadow = '0 0 10px rgba(51, 255, 51, 0.7)';
+                    }, 300);
+                });
+            });
+            
+            // Ensure scanline animations work on all devices
+            function ensureScanlineAnimations() {
+                const scanlines = document.querySelector('.scanlines');
+                const movingScanline = document.querySelector('.moving-scanline');
+                
+                // Force reflow to restart animations if needed
+                if (scanlines) {
+                    scanlines.style.animation = 'none';
+                    setTimeout(() => {
+                        scanlines.style.animation = 'scanline 12s linear infinite';
+                    }, 10);
+                }
+                
+                if (movingScanline) {
+                    movingScanline.style.animation = 'none';
+                    setTimeout(() => {
+                        movingScanline.style.animation = 'scanline-move 8s linear infinite';
+                    }, 10);
+                }
+            }
+            
+            // Check on load and resize
+            ensureScanlineAnimations();
+            window.addEventListener('resize', ensureScanlineAnimations);
+            
+            // Theme selection functionality
+            let selectedTheme = null;
+            
+            function setupThemeSelection() {
+                const themeButtons = document.querySelectorAll('.theme-button');
+                
+                themeButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Remove selected class from all buttons
+                        themeButtons.forEach(btn => btn.classList.remove('selected'));
+                        
+                        // Add selected class to clicked button
+                        this.classList.add('selected');
+                        
+                        // Store selected theme
+                        selectedTheme = this.getAttribute('data-theme');
+                        
+                        console.log('Selected theme:', selectedTheme);
+                        // Here you can add functionality to apply the selected theme
+                    });
+                    
+                    // REMOVED: Hover transform effects from JavaScript since we removed them from CSS
+                });
+            }
+            
+            // Terminal sequence animation
+            function startTerminalSequence() {
+                const line1 = document.getElementById('line1');
+                const cmd1 = document.getElementById('cmd1');
+                const output1 = document.getElementById('output1');
+                const line2 = document.getElementById('line2');
+                const cmd2 = document.getElementById('cmd2');
+                const output2 = document.getElementById('output2');
+                const output3 = document.getElementById('output3');
+                const expertise1 = document.getElementById('expertise1');
+                const expertiseText1 = expertise1.querySelector('.expertise-text');
+                const expertise2 = document.getElementById('expertise2');
+                const expertiseText2 = expertise2.querySelector('.expertise-text');
+                const expertise3 = document.getElementById('expertise3');
+                const expertiseText3 = expertise3.querySelector('.expertise-text');
+                const expertise4 = document.getElementById('expertise4');
+                const expertiseText4 = expertise4.querySelector('.expertise-text');
+                const interfaceTitle = document.getElementById('interface-title');
+                const features = document.getElementById('features');
+                const theme1 = document.getElementById('theme1');
+                const theme2 = document.getElementById('theme2');
+                const theme3 = document.getElementById('theme3');
+                const footer = document.getElementById('footer');
+                const terminalButton = document.getElementById('terminal-button');
+                
+                // Start first typing animation immediately
+                cmd1.classList.add('typing');
+                
+                // Sequence timing
+                setTimeout(() => {
+                    // First command completes
+                    cmd1.classList.remove('typing');
+                    cmd1.classList.add('completed');
+                    
+                    setTimeout(() => {
+                        // Show first output
+                        output1.classList.add('visible');
+                        
+                        setTimeout(() => {
+                            // Show second line and start typing
+                            line2.classList.remove('hidden');
+                            cmd2.classList.add('typing');
+                            
+                            setTimeout(() => {
+                                // Second command completes
+                                cmd2.classList.remove('typing');
+                                cmd2.classList.add('completed');
+                                
+                                setTimeout(() => {
+                                    // Show second output
+                                    output2.classList.add('visible');
+                                    
+                                    setTimeout(() => {
+                                        // Show third output
+                                        output3.classList.add('visible');
+                                        
+                                        // NEW: Show and animate expertise modules with fast typing
+                                        setTimeout(() => {
+                                            expertise1.classList.remove('hidden');
+                                            expertise1.classList.add('visible');
+                                            expertiseText1.classList.add('typing');
+                                            
+                                            setTimeout(() => {
+                                                expertiseText1.classList.remove('typing');
+                                                expertiseText1.classList.add('completed');
+                                                
+                                                setTimeout(() => {
+                                                    expertise2.classList.remove('hidden');
+                                                    expertise2.classList.add('visible');
+                                                    expertiseText2.classList.add('typing');
+                                                    
+                                                    setTimeout(() => {
+                                                        expertiseText2.classList.remove('typing');
+                                                        expertiseText2.classList.add('completed');
+                                                        
+                                                        setTimeout(() => {
+                                                            expertise3.classList.remove('hidden');
+                                                            expertise3.classList.add('visible');
+                                                            expertiseText3.classList.add('typing');
+                                                            
+                                                            setTimeout(() => {
+                                                                expertiseText3.classList.remove('typing');
+                                                                expertiseText3.classList.add('completed');
+                                                                
+                                                                setTimeout(() => {
+                                                                    expertise4.classList.remove('hidden');
+                                                                    expertise4.classList.add('visible');
+                                                                    expertiseText4.classList.add('typing');
+                                                                    
+                                                                    setTimeout(() => {
+                                                                        expertiseText4.classList.remove('typing');
+                                                                        expertiseText4.classList.add('completed');
+                                                                        
+                                                                        // NEW: Show interface title and theme selection
+                                                                        setTimeout(() => {
+                                                                            interfaceTitle.classList.remove('hidden');
+                                                                            interfaceTitle.classList.add('visible');
+                                                                            
+                                                                            // Show features container
+                                                                            features.classList.remove('hidden');
+                                                                            features.classList.add('visible');
+                                                                            
+                                                                            // Show theme buttons with staggered animation
+                                                                            setTimeout(() => {
+                                                                                theme3.style.animationDelay = '0s';
+                                                                                theme3.classList.add('interface-element');
+                                                                            }, 200);
+                                                                            
+                                                                            setTimeout(() => {
+                                                                                theme1.style.animationDelay = '0s';
+                                                                                theme1.classList.add('interface-element');
+                                                                            }, 400);
+                                                                            
+                                                                            setTimeout(() => {
+                                                                                theme2.style.animationDelay = '0s';
+                                                                                theme2.classList.add('interface-element');
+                                                                                
+                                                                                // Setup theme selection after buttons are visible
+                                                                                setTimeout(() => {
+                                                                                    setupThemeSelection();
+                                                                                }, 100);
+                                                                                
+                                                                                setTimeout(() => {
+                                                                                    // Show button
+                                                                                    terminalButton.classList.remove('hidden');
+                                                                                    terminalButton.classList.add('visible');
+                                                                                    
+                                                                                    setTimeout(() => {
+                                                                                        // Show footer
+                                                                                        footer.classList.remove('hidden');
+                                                                                        footer.classList.add('visible');
+                                                                                    }, 400);
+                                                                                }, 400);
+                                                                            }, 600);
+                                                                            
+                                                                        }, 500);
+                                                                    }, 1500); // expertise4 typing duration
+                                                                }, 200);
+                                                            }, 1500); // expertise3 typing duration
+                                                        }, 200);
+                                                    }, 1500); // expertise2 typing duration
+                                                }, 200);
+                                            }, 1500); // expertise1 typing duration
+                                        }, 300);
+                                        
+                                    }, 800);
+                                    
+                                }, 500);
+                            }, 4000); // cmd2 typing duration
+                            
+                        }, 1000); // Wait before showing second line
+                        
+                    }, 500);
+                }, 4000); // cmd1 typing duration
+            }
+            
+            // Start the terminal sequence
+            startTerminalSequence();
+        });
+    </script>
+</body>
+</html>

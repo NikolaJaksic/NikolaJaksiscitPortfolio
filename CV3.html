@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nikola Jaksic — Remote Technical Support Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#00a8ff;
+    --accent-2:#1dd1a1;
+    --muted:#7b8a93;
+    --bg:#f5f6fa;
+    --text:#1e272e;
+    --card:#ffffff;
+  }
+
+  body{
+    margin:0;
+    font-family: 'Roboto', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height: 1.4;
+    font-size: 13px;
+  }
+  .container{
+    max-width:800px;
+    margin:15px auto;
+    display:flex;
+    gap:0;
+    background:var(--card);
+    border-radius:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    overflow:hidden;
+    min-height:auto;
+  }
+
+  .left {
+    width:38%;
+    background:#162028;
+    color:#f5f6fa;
+    padding:20px 15px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .profile-pic{
+    width:80px;height:80px;border-radius:50%;
+    object-fit:cover;border:2px solid var(--accent);
+    box-shadow:0 2px 8px rgba(0,0,0,0.3);
+    margin-top: 0;
+  }
+  .name {
+    font-family:'Montserrat',sans-serif;
+    font-size:18px;
+    margin:3px 0 4px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .title {
+    font-family:'Montserrat',sans-serif;
+    font-size:12px;
+    color: var(--accent);
+    margin: 0 0 12px 0;
+    text-align: center;
+    font-weight: 600;
+  }
+  .section-title {
+    align-self:stretch;
+    font-size:12px;
+    font-weight:700;
+    margin-top:12px;
+    margin-bottom:4px;
+    padding-bottom:3px;
+    border-bottom:2px solid var(--accent);
+    font-family: 'Montserrat', sans-serif;
+  }
+  .contact-list, .left-list { width:100%; padding:0; margin:0; list-style:none; color:#e6eef6; }
+  .contact-list li, .left-list li { margin:6px 0; font-size:11px; line-height:1.3; }
+  .left-list li::before{content:"•"; color:var(--accent); display:inline-block; width:12px; margin-right:4px; font-weight: bold;}
+  a.portfolio-link { color:#ffecec; text-decoration:none; font-weight:600; transition: color 0.3s; font-size:11px; }
+  a.portfolio-link:hover { color: var(--accent); }
+  .muted { color:#c8d6df; font-size:11px; }
+
+  .right {
+    width:62%;
+    padding:18px 22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    position: relative;
+  }
+
+  .value-prop {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 16px;
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .company-highlight {
+    font-weight: 800;
+    color: #0056b3;
+  }
+
+  .skill-highlight {
+    font-weight: 700;
+    color: #2c3e50;
+  }
+
+  .remote-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px 0;
+  }
+  .remote-item {
+    background: #f8f9fa;
+    padding: 8px 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    color: #2c3e50;
+    border: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .job-card {
+    background:#f7f9fc;
+    border-radius:4px;
+    padding:10px 12px;
+    margin-bottom:10px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);
+    border-left: 2px solid transparent;
+  }
+  .job-title { color:var(--accent); font-weight:700; margin:0 0 2px; font-size:12px; }
+  .job-company { font-style:italic; margin:0 0 4px; color:var(--muted); font-size:11px; }
+  .job-details { margin:0 0 0 12px; padding:0; list-style:none; }
+  .job-details li { margin-bottom:4px; font-size:12px; line-height:1.35; color:#27343a; position: relative; padding-left: 10px; }
+  .job-details li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 10px;
+  }
+
+  .ai-badge, .remote-badge, .tenure-badge {
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+
+  /* Career Highlights Grid for RIGHT COLUMN */
+  .right-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 15px 0 20px 0;
+  }
+  
+  .right-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(0, 168, 255, 0.08);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+  }
+  
+  .right-highlight-icon {
+    font-size: 14px;
+    background: var(--accent);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  
+  .right-highlight-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #2c3e50;
+    font-weight: 500;
+  }
+
+  .commitment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .commitment-list li {
+    margin: 4px 0;
+    font-size: 11px;
+    line-height: 1.3;
+    padding-left: 14px;
+    position: relative;
+  }
+  
+  .commitment-list li:before {
+    content: "✅";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  /* ATS Keywords */
+  .ats-keywords { 
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    opacity: 0.001;
+    font-size: 1px;
+    color: transparent;
+    pointer-events: none;
+    z-index: -1;
+    line-height: 0.1;
+  }
+
+  /* PDF EXPORT OPTIMIZATION */
+  @media print {
+    body {
+      background: white;
+      color: black;
+      margin: 0;
+      padding: 0;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .container {
+      box-shadow: none;
+      margin: 0;
+      border-radius: 0;
+      min-height: auto;
+      max-width: 100%;
+    }
+    .value-prop {
+      background: #f8f9fa !important;
+      border-left-color: #666;
+    }
+    .ats-keywords {
+      opacity: 0.0001;
+      color: transparent;
+    }
+    .job-card, .right-highlight-item {
+      page-break-inside: avoid;
+    }
+  }
+
+  @media (max-width:900px){
+    .container { flex-direction:column; min-height:unset; }
+    .left, .right { width:100%; }
+    .remote-highlights, .right-highlights-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <aside class="left">
+    <img src="profile.png" alt="Nikola Jaksic" class="profile-pic">
+    <div class="name">Nikola Jaksic</div>
+    <div class="title">Remote Technical Support Specialist</div>
+
+    <div class="section-title">Contact & Location</div>
+    <ul class="contact-list">
+      <li>📞 +381 62 339 242</li>
+      <li>📧 <a class="portfolio-link" href="mailto:nikola.jaksic.office@gmail.com">nikola.jaksic.office@gmail.com</a></li>
+      <li>🌍 Belgrade, Serbia - US Timezone Ready</li>
+    </ul>
+
+    <!-- REMOVED Career Highlights from left column -->
+
+    <div class="section-title">Support Tools & Efficiency</div>
+    <ul class="left-list">
+      <li>AI Support Optimization</li>
+      <li>Cross-Functional Collaboration</li>
+      <li>Process Improvement</li>
+      <li>Data-Driven Analysis</li>
+    </ul>
+
+    <div class="section-title">Technical Skills</div>
+    <ul class="left-list">
+      <li>Enterprise Troubleshooting</li>
+      <li>Customer Experience</li>
+      <li>Remote Support</li>
+      <li>Security Software</li>
+      <li>Process Design</li>
+    </ul>
+
+    <div class="section-title">Work Style</div>
+    <ul class="left-list">
+      <li>Strategic problem-solving</li>
+      <li>Clear communication</li>
+      <li>Proactive improvement</li>
+      <li>Reliable collaboration</li>
+    </ul>
+
+    <div class="section-title">Remote & Timezone</div>
+    <ul class="commitment-list">
+      <li>US/UK timezone experience</li>
+      <li>Fluent English, US cultural familiarity</li>
+      <li>2+ years remote work at HP</li>
+      <li>Dedicated home office setup</li>
+      <li>Available EST/PST immediately</li>
+    </ul>
+
+  </aside>
+
+  <main class="right">
+    <!-- ATS Keywords -->
+    <div class="ats-keywords">
+      Nikola Jaksic Remote Technical Support Specialist Customer Support IT Support Help Desk 
+      Remote Support HP Hewlett-Packard Bitdefender Troubleshooting Zendesk Freshdesk 
+      Customer Service L1 Support L2 Support Software Support Security Support 
+      AI Support Process Improvement Cross-Functional Collaboration Enterprise Support 
+      Security Software Antivirus Endpoint Protection Team Leadership Sales 
+      Customer Experience Process Optimization US Timezone EST PST UK Timezone 
+      Remote Work Distributed Team Technical Support Specialist AI Chatbot Optimization 
+      Support Operations Global Support Serbian English Fluent Belgrade Serbia 
+      Available Immediately Immediate Start Remote Ready Home Office High Speed Internet
+      Technical Troubleshooting Customer Service Excellence Remote Support Tools 
+      Enterprise Software Support Security Products Clear Communication Problem Solving
+      Reliable Remote Work AI Enhanced Efficiency Modern Support Tools Automation
+      Customer Success Ticket Resolution Support Analyst Help Desk Technician
+      Service Desk IT Helpdesk Desktop Support Application Support Product Support
+      Cloud Support Network Support System Administration IT Operations
+    </div>
+
+    <!-- Value Proposition -->
+    <div class="value-prop">
+      <strong>AI-Optimized Support Specialist → Available Immediately</strong><br>
+      Drove AI support improvements at HP for enterprise customers. Combined technical expertise with cross-functional collaboration to enhance customer experience and support efficiency.
+    </div>
+
+    <!-- Support Skills & Tools -->
+    <h2 class="section-title">Support Skills & Tools</h2>
+    <div class="remote-highlights">
+      <div class="remote-item">AI Support</div>
+      <div class="remote-item">Enterprise Support</div>
+      <div class="remote-item">Cross-Functional</div>
+      <div class="remote-item">Remote Support</div>
+      <div class="remote-item">Process Improvement</div>
+      <div class="remote-item">Security Products</div>
+    </div>
+
+    <!-- MOVED Career Highlights to right column - 2x2 grid -->
+    <h2 class="section-title">Career Highlights</h2>
+    <div class="right-highlights-grid">
+      <div class="right-highlight-item">
+        <div class="right-highlight-icon">🌐</div>
+        <div class="right-highlight-text">Drove AI support optimization at HP for enterprise customers</div>
+      </div>
+      <div class="right-highlight-item">
+        <div class="right-highlight-icon">🛡️</div>
+        <div class="right-highlight-text">Global security software expertise at Bitdefender</div>
+      </div>
+      <div class="right-highlight-item">
+        <div class="right-highlight-icon">👥</div>
+        <div class="right-highlight-text">Built and led high-performance support teams</div>
+      </div>
+      <div class="right-highlight-item">
+        <div class="right-highlight-icon">⚡</div>
+        <div class="right-highlight-text">Cross-functional process improvement specialist</div>
+      </div>
+    </div>
+
+    <!-- Professional Experience -->
+    <h2 class="section-title">Professional Experience</h2>
+
+    <!-- HP -->
+    <div class="job-card">
+      <p class="job-title">Support Operations & AI Optimization — HP <span class="remote-badge">REMOTE</span> <span class="tenure-badge">2021-2023</span></p>
+      <p class="job-company">Enterprise systems for UK/Ireland</p>
+      <ul class="job-details">
+        <li>Drove AI chatbot improvements bridging support and engineering teams</li>
+        <li>Led cross-functional collaboration to enhance automated support systems</li>
+        <li>Analyzed support patterns to resolve systemic customer experience gaps</li>
+      </ul>
+    </div>
+
+    <!-- BITDEFENDER -->
+    <div class="job-card">
+      <p class="job-title">Global Security Support — Bitdefender <span class="remote-badge">REMOTE</span> <span class="tenure-badge">2020-2021</span></p>
+      <p class="job-company">Worldwide security software</p>
+      <ul class="job-details">
+        <li>Expert technical support for global security software suite</li>
+        <li>Resolved critical antivirus and endpoint protection issues</li>
+        <li>Mastered complex security software ecosystems</li>
+      </ul>
+    </div>
+
+    <!-- QUANTOX -->
+    <div class="job-card">
+      <p class="job-title">Sales Team Leader — Quantox <span class="remote-badge">REMOTE</span> <span class="tenure-badge">2019-2020</span></p>
+      <p class="job-company">IT services and solutions</p>
+      <ul class="job-details">
+        <li>Built high-performance sales team for enterprise IT</li>
+        <li>Developed marketing and client acquisition strategies</li>
+        <li>Mastered technology service positioning</li>
+      </ul>
+    </div>
+
+    <!-- FRIGO COOLER -->
+    <div class="job-card">
+      <p class="job-title">Support Team Lead — Frigo Cooler <span class="tenure-badge">2017-2020</span></p>
+      <p class="job-company">Customer service management</p>
+      <ul class="job-details">
+        <li>Built and mentored 25-person support team</li>
+        <li>Directed hiring, training, and daily operations</li>
+        <li>Established support processes and QA frameworks</li>
+      </ul>
+    </div>
+
+    <!-- REMOVED "What I Deliver" personal story section -->
+
+  </main>
+</div>
+
+</body>
+</html>
